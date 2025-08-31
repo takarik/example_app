@@ -18,11 +18,11 @@ shards:
 
   takarik:
     git: https://github.com/takarik/takarik.git
-    version: 0.1.0+git.commit.a88227949b654250d510d08f842a04c5d2a9ac60
+    version: 0.1.0+git.commit.9dd8ef9d2d0fb11553575eea9a8437aa3980d290
 
   takarik-data:
     git: https://github.com/takarik/takarik-data.git
-    version: 0.1.0+git.commit.0356d098bbc625d5e49fe7c9ceaf8d193e8993c2
+    version: 0.1.0+git.commit.bcd9aa6f654eefdf9baf39337fc6aa32e2928f0d
 
   wordsmith:
     git: https://github.com/luckyframework/wordsmith.git
