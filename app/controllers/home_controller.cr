@@ -2,13 +2,11 @@ class HomeController < ApplicationController
   views :index, :show, :foo, :bar, :about
   actions :index, :show, :foo, :bar, :about
   before_actions [
-    {method: authenticate_user, except: [:index, :about]},
+    {method: authenticate_user, except: [:index, :about, :foo, :bar]},
     {method: authenticate_admin, only: [:show]},
   ]
-  after_actions [
-    {method: greet_user, only: [:index]},
-    {method: greet_admin, only: [:show]},
-  ]
+  after_action greet_user, only: [:foo]
+  after_action greet_admin, only: [:bar]
 
   def index
     response.content_type = "text/plain"
@@ -35,24 +33,24 @@ class HomeController < ApplicationController
   def authenticate_user
     response.status = :unauthorized
     response.content_type = "text/plain"
-    response.print "Unauthorized"
+    response.print "\nUnauthorized"
     return false
   end
 
   def authenticate_admin
     response.status = :unauthorized
     response.content_type = "text/plain"
-    response.print "Admin required"
+    response.print "\nAdmin required"
     return false
   end
 
   def greet_user
     response.content_type = "text/plain"
-    response.print "Hello, User!"
+    response.print "\nHello, User!"
   end
 
   def greet_admin
     response.content_type = "text/plain"
-    response.print "Hello, Admin!"
+    response.print "\nHello, Admin!"
   end
 end
