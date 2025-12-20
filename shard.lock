@@ -22,7 +22,7 @@ shards:
 
   takarik-data:
     git: https://github.com/takarik/takarik-data.git
-    version: 0.1.0+git.commit.bcd9aa6f654eefdf9baf39337fc6aa32e2928f0d
+    version: 0.1.0+git.commit.954262cc9327420047316afeb0c423bdcff09066
 
   wordsmith:
     git: https://github.com/luckyframework/wordsmith.git

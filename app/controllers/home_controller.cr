@@ -1,8 +1,8 @@
 class HomeController < ApplicationController
-  views :index, :show, :foo, :bar
-  actions :index, :show, :foo, :bar
+  views :index, :show, :foo, :bar, :about
+  actions :index, :show, :foo, :bar, :about
   before_actions [
-    {method: authenticate_user, except: [:index]},
+    {method: authenticate_user, except: [:index, :about]},
     {method: authenticate_admin, only: [:show]},
   ]
   after_actions [
@@ -25,6 +25,11 @@ class HomeController < ApplicationController
 
   def bar
     head :created
+  end
+
+  def about
+    response.content_type = "text/plain"
+    response.print "About Takarik"
   end
 
   def authenticate_user

@@ -5,7 +5,7 @@ class UsersController < ApplicationController
   @users : Array(User)?
 
   def index
-    @users = User.inner_join("posts").to_a
+    @users = User.includes(:posts).to_a
     render layout: :application
   end
 

@@ -17,6 +17,7 @@ Takarik::Router.define do
   get "/show",  HomeController, :show
   get "/foo",   HomeController, :foo
   get "/bar",   HomeController, :bar
+  get "/about", HomeController, :about
 
   # Session management routes
   get "/login",     controller: SessionController, action: :login_form, name: "login_form"

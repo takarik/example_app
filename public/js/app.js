@@ -101,7 +101,7 @@ document.head.appendChild(style);
 
 // API demo functionality
 function fetchUsers() {
-    fetch('/users')
+    fetch('/users/list')
         .then(response => response.json())
         .then(data => {
             console.log('Users API response:', data);
