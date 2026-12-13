@@ -1,6 +1,5 @@
 class BarsController < ApplicationController
-  actions :index
-
+  @[Route]
   def index
     render plain: "Bars index"
   end

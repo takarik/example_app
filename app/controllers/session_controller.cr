@@ -1,8 +1,7 @@
 require "takarik"
 
 class SessionController < Takarik::BaseController
-  actions :login, :logout, :dashboard, :login_form
-
+  @[Route]
   def login_form
     render content_type: "text/html", plain: <<-HTML
     <!DOCTYPE html>
@@ -40,6 +39,7 @@ class SessionController < Takarik::BaseController
     HTML
   end
 
+  @[Route]
   def login
     username = params["username"]?.try(&.as_s?) || ""
     password = params["password"]?.try(&.as_s?) || ""
@@ -60,6 +60,7 @@ class SessionController < Takarik::BaseController
     end
   end
 
+  @[Route]
   def logout
     session.destroy
     flash.notice = "Successfully logged out!"
@@ -67,6 +68,7 @@ class SessionController < Takarik::BaseController
     response.headers["Location"] = "/login"
   end
 
+  @[Route]
   def dashboard
     unless session["user_id"]
       flash.alert = "Please log in to access the dashboard"

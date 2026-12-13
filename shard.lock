@@ -18,7 +18,7 @@ shards:
 
   takarik:
     git: https://github.com/takarik/takarik.git
-    version: 0.1.0+git.commit.9dd8ef9d2d0fb11553575eea9a8437aa3980d290
+    version: 0.1.0+git.commit.c8c209e552a39750c40fc2a7616f9af7175839dd
 
   takarik-data:
     git: https://github.com/takarik/takarik-data.git

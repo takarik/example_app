@@ -1,6 +1,4 @@
 class HomeController < ApplicationController
-  views :index, :show, :foo, :bar, :about
-  actions :index, :show, :foo, :bar, :about
   before_actions [
     {method: authenticate_user, except: [:index, :about, :foo, :bar]},
     {method: authenticate_admin, only: [:show]},
@@ -8,23 +6,28 @@ class HomeController < ApplicationController
   after_action greet_user, only: [:foo]
   after_action greet_admin, only: [:bar]
 
+  @[Route(view: true)]
   def index
     response.content_type = "text/plain"
     response.print "Welcome to Takarik! Controller works!"
   end
 
+  @[Route(view: true)]
   def show
     render plain: "Hello, World!"
   end
 
+  @[Route(view: true)]
   def foo
     render plain: "foo"
   end
 
+  @[Route(view: true)]
   def bar
     head :created
   end
 
+  @[Route(view: true)]
   def about
     response.content_type = "text/plain"
     response.print "About Takarik"

@@ -1,19 +1,20 @@
 class UsersController < ApplicationController
-  actions :index, :show, :create, :new, :list
-  views :index, :show, :new
 
   @users : Array(User)?
 
+  @[Route(view: true)]
   def index
     @users = User.includes(:posts).to_a
     render layout: :application
   end
 
+  @[Route]
   def list
     @users = User.all.to_a
     render json: @users
   end
 
+  @[Route(view: true)]
   def show
     id = params["id"]?.try(&.as_s) || "1"
     user_name = params["username"]?.try(&.as_s) || "Guest"
@@ -24,11 +25,13 @@ class UsersController < ApplicationController
       layout: :application
   end
 
+  @[Route(view: true)]
   def new
     @user = "New user"
     render layout: :application
   end
 
+  @[Route]
   def create
     # Simulate creating a user
     user_data = {

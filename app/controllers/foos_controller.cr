@@ -1,6 +1,5 @@
 class FoosController < ApplicationController
-  actions :index
-
+  @[Route]
   def index
     render plain: "Foos index"
   end
